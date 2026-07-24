@@ -1,0 +1,11 @@
+cloud              = "my-cloud"
+tenant_id          = "00000000000000000000000000000000"
+peering_vlan_id    = 1200
+peering_cidr       = "198.51.100.0/28"
+peering_pool_start = "198.51.100.4"
+peering_pool_end   = "198.51.100.14"
+external_node_ips  = ["198.51.100.11", "198.51.100.12"]
+external_vip       = "198.51.100.10"
+vyos_image_name    = "vyos-1.5"
+vyos_flavor_name   = "2C2G"
+volume_type        = "ssd"

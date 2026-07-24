@@ -1,0 +1,4 @@
+cloud         = "my-cloud"
+user_id       = "00000000000000000000000000000000"
+project_names = ["team-a", "team-b"]
+role_name     = "member"

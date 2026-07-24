@@ -1,0 +1,17 @@
+#cloud-config
+# Primary VyOS node (VRRP master, higher priority). Interface mapping:
+#   eth0 -> sync segment      eth1 -> peering/external      eth2 -> internal/VPC
+vyos_config_commands:
+  - set interfaces ethernet eth0 address '192.0.2.10/28'
+  - set interfaces ethernet eth1 address '198.51.100.11/28'
+  - set interfaces ethernet eth2 address '169.254.1.10/24'
+
+  - set high-availability vrrp group EXTERNAL interface 'eth1'
+  - set high-availability vrrp group EXTERNAL vrid '10'
+  - set high-availability vrrp group EXTERNAL priority '200'
+  - set high-availability vrrp group EXTERNAL address '198.51.100.10/28'
+
+  - set high-availability vrrp group INTERNAL interface 'eth2'
+  - set high-availability vrrp group INTERNAL vrid '20'
+  - set high-availability vrrp group INTERNAL priority '200'
+  - set high-availability vrrp group INTERNAL address '169.254.1.9/24'

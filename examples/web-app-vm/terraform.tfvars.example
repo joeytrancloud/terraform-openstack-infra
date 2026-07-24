@@ -1,0 +1,7 @@
+cloud           = "my-cloud"
+tenant_id       = "00000000000000000000000000000000"
+segmentation_id = 1000
+image_name      = "ubuntu-22.04"
+flavor_name     = "2C2G"
+volume_type     = "ssd"
+public_key      = "ssh-ed25519 AAAA... user@host"
