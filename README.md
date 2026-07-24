@@ -74,8 +74,7 @@ terraform -chdir=examples/vlan-network init -backend=false
 terraform -chdir=examples/vlan-network validate
 ```
 
-CI runs `fmt -check` and `validate` on every example on push and pull request;
-see [`.github/workflows/terraform.yml`](.github/workflows/terraform.yml).
+Run `fmt -check` and `validate` on every example before opening a pull request.
 
 ## License
 
