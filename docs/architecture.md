@@ -6,21 +6,24 @@ The `vyos-ha-xconnect` example wires a tenant VPC to an upstream peer through a
 redundant pair of VyOS routers. This is the reference topology the modules were
 built around.
 
-```
-      upstream peer / carrier
-                |
-        peering VLAN (network-vlan)
-                |
-        external VIP  (198.51.100.10)
-        /                          \
-  [ vyos-01 ]                    [ vyos-02 ]
-   priority 200   == sync VRRP ==   priority 100
-        \                          /
-        internal VIP (169.254.1.9)
-                |
-        internal transit segment
-                |
-            tenant VPC
+```mermaid
+flowchart TB
+    peer["upstream peer / carrier"]
+    vlan["peering VLAN — network-vlan module"]
+    evip["external VIP — 198.51.100.10"]
+    v1["vyos-01 — VRRP priority 200"]
+    v2["vyos-02 — VRRP priority 100"]
+    ivip["internal VIP — 169.254.1.9"]
+    transit["internal transit segment"]
+    vpc["tenant VPC"]
+
+    peer --> vlan --> evip
+    evip --> v1
+    evip --> v2
+    v1 <-->|sync VRRP| v2
+    v1 --> ivip
+    v2 --> ivip
+    ivip --> transit --> vpc
 ```
 
 ### Failure behaviour
@@ -36,16 +39,16 @@ built around.
 
 ## Module composition
 
-```
-network-vlan ──> (external_network_id / external_subnet_id) ──> vyos-ha-pair
-                                                                     │
-                                    creates sync + internal segments ┘
-
-network-vlan ──> (network_name) ──> vm-instance          # web-app-vm example
-
-static-route ──> attaches to an existing router          # standalone
-
-role-assignment ──> resolves project names to IDs        # standalone (IAM)
+```mermaid
+flowchart LR
+    subgraph xconnect ["vyos-ha-xconnect example"]
+        nv["network-vlan"] -->|"external network + subnet IDs"| vha["vyos-ha-pair"]
+    end
+    subgraph webapp ["web-app-vm example"]
+        nv2["network-vlan"] -->|"network_name"| vm["vm-instance"]
+    end
+    sr["static-route — standalone, existing router"]
+    ra["role-assignment — standalone, IAM"]
 ```
 
 Each module owns a single concern and exposes IDs as outputs, so compositions
